@@ -61,7 +61,7 @@ table.fct td.fr.ok{color:var(--up)}table.fct td.fr.ng{color:var(--dn)}table.fct 
 .a-guide summary{cursor:pointer;font-size:15px;padding:2px 0}.a-guide summary .mu{color:var(--mut);font-size:12.5px;margin-left:6px}
 .a-guide[open] summary{margin-bottom:6px}
 .a-guide .legend{grid-template-columns:1.15fr 1fr 1fr;margin-top:6px}@media(max-width:1000px){.a-guide .legend{grid-template-columns:minmax(0,1fr)}}
-/* 縦1列 (2026-12-17 三宅さん指示。PCもスマホも同じ並び)：ランキング → This week in short (Summary, nowの注目, 来週の注目)→ 散布図 → 採用Card → How to read this。
+/* 縦1列 (2026-12-17 PCもスマホも同じ並び)：ランキング → This week in short (Summary, nowの注目, 来週の注目)→ 散布図 → 採用Card → How to read this。
    以前の2列 (grid-template-areas)はやめた。英語の文字が長くても横幅は列1つぶんなので崩れない */
 .board,.board.fc,.board.noex,.board.fc.noex,.board.cards,.board.fc.cards,.board.fc.cards.noex{display:flex;flex-direction:column;gap:18px}
 .a-table{order:1}.a-comment{order:2}.a-fc{order:3}.a-forecast{order:3}.a-rv{order:4}.a-ex{order:5}.a-chart{order:6}.a-cards{order:8}.a-guide{order:9}
@@ -115,6 +115,7 @@ table.fct td.fr.ok{color:var(--up)}table.fct td.fr.ng{color:var(--dn)}table.fct 
 #sc-card.show .sc-pt.on,#sc-card[data-f] .sc-pt.on{opacity:1}#sc-card.show .sc-lb.on,#sc-card.show .sc-leader.on,#sc-card[data-f] .sc-lb.on,#sc-card[data-f] .sc-leader.on{opacity:1}
 </style>
 <main>
+<div class="langsw" style="display:flex;justify-content:flex-end;margin:0 0 8px"><a href="ja/" lang="ja" hreflang="ja" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;font-size:15px">日本語</a></div>
 <h1>Japan City League Deck Report 12/16–12/22 (87 events) vs 12/9–12/15 (87 events)</h1>
 <div class="sub">Current: 12/16–12/22 (87 events · 1388 decks) / Previous: 12/9–12/15 (87 events · 1347 decks) / Field average pts: 31.0 (= Placing 1.00). ▲▼ = change from the previous period. Click a column header to sort.</div><div class="en-why" style="margin:6px 0 10px;font-size:14px">Japan plays new sets weeks before the rest of the world, so these City League results are an early look at where your format is heading.</div>
 
