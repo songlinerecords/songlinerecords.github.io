@@ -473,6 +473,8 @@ input.lk:checked::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=
   table.mx td.cn .nmb{display:block;margin-right:0} table.mx td.cn .ad{display:inline!important;margin-left:0!important} table.mx td.cn{padding-left:26px!important} table.mx td.cn .v2tr{margin-right:2px!important;letter-spacing:-.03em} table.mx td.cn .ad{letter-spacing:-.03em}
   .bar .r2 .seg button.on::before{display:none}
   .mtabs button{min-height:64px;padding:8px 2px 10px!important;gap:3px!important}
+  /* 2026-12-28 下から出る欄は下のボタンの上端で止める（高さは実測） */
+  .drawer,.shade{bottom:var(--mtabs-h,72px)!important}
 }
 
 /* 2026-12-26 枠の上の余白は固定部分（見出し）の側に持たせる。枠に padding-top があると、スクロールで見出しが余白の分（8px）動いていた */
@@ -1149,6 +1151,8 @@ const tabs=document.querySelectorAll(".mtabs button"); const ik=["grid","list","
 tabs.forEach((b,i)=>{ if(b.querySelector(".mdpill")) return; const p=document.createElement("span"); p.className="mdpill"; p.innerHTML=svg(ik[i]||"grid"); b.insertBefore(p,b.firstChild); const g=document.createElement("span"); g.className="mdbg"; b.appendChild(g); });
 const badge=()=>{ tabs.forEach(b=>{ const bd=b.querySelector(".bd"), g=b.querySelector(".mdbg"); if(!bd||!g) return; const t=bd.textContent; const m=t.match(/(\d+)\s*\/\s*(\d+)/); let s="",ng=false; if(m){ s=m[1]; ng=m[1]!==m[2]; } else { const n=t.match(/\d+/); s=n?n[0]:""; } if(g.textContent!==s) g.textContent=s; g.classList.toggle("ng",ng); }); };
 badge(); new MutationObserver(badge).observe(document.querySelector(".mtabs")||document.body,{subtree:true,childList:true,characterData:true});
+// 2026-12-28 下のボタンの高さを測って、似たリストの欄の下端に使う
+const mt=document.querySelector(".mtabs"); if(mt){ const mh=()=>{ if(mt.offsetHeight) document.documentElement.style.setProperty("--mtabs-h",mt.offsetHeight+"px"); }; mh(); new ResizeObserver(mh).observe(mt); }
 // 長いデッキ名は字を小さめに（帯の高さを増やさない）
 const dk=document.querySelector("#dpk"); const lg=()=>{ const t=(dk.querySelector(".dpkt")||dk).textContent.replace("▾","").trim(); dk.classList.toggle("mdlong",t.length>9); }; if(dk){ lg(); new MutationObserver(lg).observe(dk,{subtree:true,childList:true,characterData:true}); }
 // ⓘ をアイコンに
