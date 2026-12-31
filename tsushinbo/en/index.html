@@ -159,6 +159,13 @@ td.dl{color:var(--zero)}.sc-info .mu,.sc-movers .mu{color:var(--zero)}
 input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px;vertical-align:-4px}
 a[href*="ko-fi.com"]{background:var(--acc)!important;color:var(--onacc)!important;border-radius:24px!important}
 #sc-card>svg.sc-m,.mdtabs,.mdsheet,.mdscrim{display:none}
+/* 重なった点：候補の一覧（PCは点の近くのメニュー、スマホは下から開く欄） */
+#sc-card{position:relative}
+.mdpick{position:absolute;z-index:30;box-sizing:border-box;min-width:200px;max-width:calc(100% - 16px);padding:6px 0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.24)}
+.mdpick p{margin:0;padding:2px 14px 4px;font-size:12px;color:var(--mut)}
+.mdpick button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 14px;border:0;background:none;color:var(--fg);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.mdpick button:hover,.mdpick button:focus-visible{background:var(--surf2)}
+.mdpick i,.mdopt i{width:12px;height:12px;flex:none;border-radius:50%;box-sizing:border-box}
 .cdg{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 @media(max-width:768px){
   .mdonly{display:revert!important}.mdpc{display:none!important}
@@ -390,7 +397,7 @@ document.querySelectorAll('.bar button[data-f]').forEach(function(b){b.addEventL
 <div style="text-align:center;margin:32px 0;font-family:'BIZ UDPGothic','BIZ UDPゴシック',sans-serif;"><a href="https://ko-fi.com/songlinerecords" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#d9534f;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;font-family:inherit;">☕ Support on Ko-fi</a></div>
 <nav class="mdtabs" aria-label="Page sections"><button type="button" data-to=".a-table" class="on" aria-current="true"><span><svg class="mdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg></span>Ratings</button><button type="button" data-to=".a-comment"><span><svg class="mdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></span>Summary</button><button type="button" data-to=".a-chart"><span><svg class="mdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4-2c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm5.6 17.6c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg></span>Chart</button><button type="button" data-to=".a-cards"><span><svg class="mdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8zm0 3h4v2h-4zm0-6h8v2h-8z"/></svg></span>Cards</button></nav><div id="mdscrim" class="mdscrim"></div><div id="mdsheet" class="mdsheet" role="dialog" aria-modal="true" aria-labelledby="mdstitle"><div class="mdsh"><h2 id="mdstitle"></h2><button type="button" id="mdx" class="mdx" aria-label="Close"><svg class="mdi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div><div id="mdsbody"></div></div>
 <script id="tsmd3js">(function(){
-var L={"sort": "Sort", "delta": "{} Δ", "cols": ["Share %", "Placing", "Win", "Top 4"], "prev": "prev", "n": "Finishes", "unit": "", "desc": "high to low", "asc": "low to high", "check": "<svg class=\"mdi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\"/><\/svg>", "undo": "<svg class=\"mdi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z\"/><\/svg>", "lp": " (", "rp": ")", "sep": ", "},mq=matchMedia('(max-width:768px)'),$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var L={"sort": "Sort", "delta": "{} Δ", "cols": ["Share %", "Placing", "Win", "Top 4"], "prev": "prev", "n": "Finishes", "unit": "", "desc": "high to low", "asc": "low to high", "pick": "Overlapping points", "check": "<svg class=\"mdi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\"/><\/svg>", "undo": "<svg class=\"mdi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z\"/><\/svg>", "lp": " (", "rp": ")", "sep": ", "},mq=matchMedia('(max-width:768px)'),$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 /* ？ → 見方を開いて移る */
 var guide=$('.a-guide');$('#mdhelp').addEventListener('click',function(){guide.open=true;go(guide)});
@@ -405,7 +412,7 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
 /* 下から開く欄：×・外側・戻る・Esc で閉じる */
 var sheet=$('#mdsheet'),scrim=$('#mdscrim'),body=$('#mdsbody'),title=$('#mdstitle'),back=null,onclose=null;
 function open(t,fill,clear,cb,ret){title.textContent=t;body.textContent='';fill(body);scrim.classList.toggle('clear',!!clear);sheet.classList.add('open');scrim.classList.add('open');document.body.classList.add('mdopen');
- back=ret||document.activeElement;onclose=cb||null;history.scrollRestoration='manual';history.pushState({mdsheet:1},'');sheet.scrollTop=0;$('#mdx').focus({preventScroll:true})}
+ back=ret||document.activeElement;onclose=cb||null;history.scrollRestoration='manual';if(!(history.state&&history.state.mdsheet))history.pushState({mdsheet:1},'');sheet.scrollTop=0;$('#mdx').focus({preventScroll:true})}
 function hide(){if(!sheet.classList.contains('open'))return;sheet.classList.remove('open');scrim.classList.remove('open');document.body.classList.remove('mdopen');if(onclose)onclose();onclose=null;
  if(back&&back.focus)back.focus({preventScroll:true});setTimeout(function(){history.scrollRestoration='auto'},0)}
 function close(){if(!sheet.classList.contains('open'))return;var h=history.state&&history.state.mdsheet;hide();if(h)history.back()}
@@ -414,6 +421,25 @@ document.addEventListener('keydown',function(e){if(!sheet.classList.contains('op
  else if(e.key==='Tab'){var f=$$('button',sheet),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 if(history.state&&history.state.mdsheet)history.replaceState(null,'');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* 点の色の丸と名前の選択肢。c は図の中の点 */
+function choice(g,cls,done){var o=el('button',cls),i=el('i'),cs=getComputedStyle($('.sc-dot',g));o.type='button';o.setAttribute('data-i',g.getAttribute('data-i'));i.style.background=cs.fill;
+ if($('.sc-dot',g).classList.contains('c-sm'))i.style.border='1.5px solid '+cs.stroke;o.appendChild(i);o.appendChild(el('span','',JSON.parse(g.dataset.p).name));o.addEventListener('click',done);return o}
+/* 押した所にいちばん近い点と、それに重なる点（中心の間が gap 未満。図の中の長さで数える） */
+function near(svg,e,reach,gap){var s=svg.getBoundingClientRect(),k=s.width/svg.viewBox.baseVal.width,b=null,bd=reach;
+ var a=$$('.sc-pt',svg).map(function(g){var c=$('circle',g),p={g:g,x:+c.getAttribute('cx'),y:+c.getAttribute('cy')};p.d=Math.hypot(s.left+p.x*k-e.clientX,s.top+p.y*k-e.clientY);if(p.d<bd){bd=p.d;b=p}return p});
+ return b?a.filter(function(p){return Math.hypot(p.x-b.x,p.y-b.y)<gap}).sort(function(p,q){return p.d-q.d}):[]}
+/* PCの散布図：重なった点を押したら一覧から選ぶ */
+var bs=$('#sc-card>svg:not(.sc-m)'),pop=null,pass=false,cardEl=$('#sc-card');
+function unpop(){if(pop){pop.remove();pop=null}}
+function tapOn(t){pass=true;t.dispatchEvent(new MouseEvent('click',{bubbles:true}));pass=false}
+cardEl.addEventListener('click',function(e){if(pass||!bs.contains(e.target))return;unpop();var c=near(bs,e,16*bs.getBoundingClientRect().width/bs.viewBox.baseVal.width,12);if(c.length<2)return;e.stopPropagation();
+ pop=el('div','mdpick');pop.setAttribute('role','group');pop.setAttribute('aria-label',L.pick);pop.appendChild(el('p','',L.pick));
+ c.forEach(function(p){pop.appendChild(choice(p.g,'',function(){unpop();tapOn(bs);tapOn(p.g)}))});cardEl.appendChild(pop);
+ var r=cardEl.getBoundingClientRect(),x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+pop.offsetWidth>r.width-8)x=e.clientX-r.left-pop.offsetWidth-14;
+ pop.style.left=Math.max(8,x)+'px';pop.style.top=y+'px'},true);
+document.addEventListener('click',function(e){if(pop&&!pass&&!pop.contains(e.target)&&!bs.contains(e.target))unpop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')unpop()});
+mq.addEventListener('change',unpop);
 /* 並べ替え：増減の4つと「元の順に戻す」。表の見出しを押すのと同じ動き */
 var ths=$$('#t th'),sb=$('#mdsort');
 function sortst(){var on=[2,4,6,8].some(function(i){return ths[i].classList.contains('sorted')});sb.classList.toggle('on',on)}
@@ -436,7 +462,8 @@ var m=$('.sc-m');if(m){
   /* 図の点と前期の位置が、開いた欄に隠れないように動かす */
   var s=m.getBoundingClientRect(),h=innerHeight-sheet.offsetHeight,ys=[p.y],t=$('.sc-trail[data-i="'+p.d.i+'"] .sc-ring',m);if(t)ys.push(+t.getAttribute('cy'));
   var k=s.height/m.viewBox.baseVal.height,lo=s.top+Math.min.apply(0,ys)*k-24,hi=s.top+Math.max.apply(0,ys)*k+24;if(hi>h)scrollBy(0,hi-h);else if(lo<0)scrollBy(0,lo)}
- m.addEventListener('click',function(e){var s=m.getBoundingClientRect(),k=s.width/m.viewBox.baseVal.width,b=null,bd=24;pts.forEach(function(p){var d=Math.hypot(s.left+p.x*k-e.clientX,s.top+p.y*k-e.clientY);if(d<bd){bd=d;b=p}});if(b)pick(b,b.g)});
+ m.addEventListener('click',function(e){var c=near(m,e,24,14).map(function(n){return pts.filter(function(p){return p.g===n.g})[0]});if(!c.length)return;if(c.length===1)return pick(c[0],c[0].g);
+  off();open(L.pick,function(b){c.forEach(function(p){b.appendChild(choice(p.g,'mdopt',function(){pick(p,p.g)}))})},true,null,c[0].g)});
  pts.forEach(function(p){p.g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p,p.g)}})});
  var mv=$('#sc-movers');if(mv)mv.addEventListener('click',function(e){var li=e.target.closest('li');if(!li||!mq.matches)return;e.stopPropagation();pts.forEach(function(p){if(String(p.d.i)===li.dataset.i)pick(p,li)})},true);
 }
