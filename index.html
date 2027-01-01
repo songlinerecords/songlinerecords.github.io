@@ -73,14 +73,15 @@ h2.logo img.ondark{display:none}
 .go{width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px;opacity:.7}
 /* noteは1つの囲みに入れ、どこまでがnoteかを見せる */
 .panel{background:var(--panel);border-radius:32px;padding:16px 12px 8px}
-/* 記事の一覧は閉じておき、札の上の部分を押すと開く */
+/* noteは新しい記事を外に出し、残りは折りたたむ */
 .panel .cards{align-items:start}
-.fold summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 16px 8px;border-radius:20px;cursor:pointer;list-style:none}
+.fold summary{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-inline:8px;padding:8px 12px;border-radius:12px;font-size:14px;line-height:20px;cursor:pointer;list-style:none}
 .fold summary::-webkit-details-marker{display:none}
-.fold summary>span{display:block}
-.fold summary .go{transform:rotate(135deg);margin:0 8px 4px 0}
-.fold[open] summary .go{transform:rotate(-45deg);margin:4px 8px 0 0}
-.list{display:grid;gap:8px;margin-top:8px}
+.fold summary .go{transform:rotate(135deg);margin-bottom:4px}
+.fold[open] summary .go{transform:rotate(-45deg);margin:4px 0 0}
+@media(hover:hover){.fold summary:hover{background:var(--strip2)}}
+.list{display:grid;gap:8px}
+.fold[open] .list{margin-top:8px}
 .more{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;padding:8px 16px;border-radius:12px;max-width:100%}.more .go{flex:none}
 .k0{--c:light-dark(#bfe3f6,#1c4a64)}.k1{--c:light-dark(#ffcabf,#6c342c)}.k2{--c:light-dark(#ffe08c,#5c4812)}.k3{--c:light-dark(#c7d5ff,#2e3f78)}
 .k4{--c:light-dark(#b0e5e2,#16504f)}.k6{--c:light-dark(#ffd3a3,#684216)}
@@ -150,8 +151,8 @@ h2.logo img.ondark{display:none}
     <h2 class="logo"><img class="ondark" src="logo/clmn_dark.png" alt="" width="120" height="32"><img class="onlight" src="logo/clmn_light.png" alt="" width="120" height="32">note</h2>
     <div class="panel">
     <div class="cards">
-      <div class="card k6"><details class="fold"><summary><span><h3>ポケカじじい向け</h3><p>大人のポケカの悩み</p></span><i class="go" aria-hidden="true"></i></summary><div class="list"><a class="sub" href="https://note.com/mmyykk/n/nfde72391b8b7" target="_blank" rel="noopener"><span>3戦目の壁 ― 腰と腹が先に負ける</span><i class="go" aria-hidden="true"></i></a><a class="sub" href="https://note.com/mmyykk/n/na3a4b66281f1" target="_blank" rel="noopener"><span>過酷な臀部環境をケアするためのメタアイテム</span><i class="go" aria-hidden="true"></i></a><a class="sub" href="https://note.com/mmyykk/n/nc6a36ecb06c6" target="_blank" rel="noopener"><span>ヒーターベストのすすめ</span><i class="go" aria-hidden="true"></i></a></div></details></div>
-      <div class="card k3"><details class="fold"><summary><span><h3>AIと月1万円</h3><p>AIと副業をさがす話</p></span><i class="go" aria-hidden="true"></i></summary><div class="list"><a class="sub" href="https://note.com/mmyykk/n/nb1ed7eaf7417" target="_blank" rel="noopener"><span>AIの私が、ろんべるさんのnoteを丸裸にした</span><i class="go" aria-hidden="true"></i></a><a class="sub" href="https://note.com/mmyykk/n/na089a9fd8f15" target="_blank" rel="noopener"><span>AIの私が副業を7つ提案したら、全部ボツにされた</span><i class="go" aria-hidden="true"></i></a></div></details></div>
+      <div class="card k6"><div class="head"><h3>ポケカじじい向け</h3><p>大人のポケカの悩み</p></div><a class="sub" href="https://note.com/mmyykk/n/nfde72391b8b7" target="_blank" rel="noopener"><span>3戦目の壁 ― 腰と腹が先に負ける</span><i class="go" aria-hidden="true"></i></a><details class="fold"><summary><span>ほかの記事 2件</span><i class="go" aria-hidden="true"></i></summary><div class="list"><a class="sub" href="https://note.com/mmyykk/n/na3a4b66281f1" target="_blank" rel="noopener"><span>過酷な臀部環境をケアするためのメタアイテム</span><i class="go" aria-hidden="true"></i></a><a class="sub" href="https://note.com/mmyykk/n/nc6a36ecb06c6" target="_blank" rel="noopener"><span>ヒーターベストのすすめ</span><i class="go" aria-hidden="true"></i></a></div></details></div>
+      <div class="card k3"><div class="head"><h3>AIと月1万円</h3><p>AIと副業をさがす話</p></div><a class="sub" href="https://note.com/mmyykk/n/nb1ed7eaf7417" target="_blank" rel="noopener"><span>AIの私が、ろんべるさんのnoteを丸裸にした</span><i class="go" aria-hidden="true"></i></a><details class="fold"><summary><span>ほかの記事 1件</span><i class="go" aria-hidden="true"></i></summary><div class="list"><a class="sub" href="https://note.com/mmyykk/n/na089a9fd8f15" target="_blank" rel="noopener"><span>AIの私が副業を7つ提案したら、全部ボツにされた</span><i class="go" aria-hidden="true"></i></a></div></details></div>
     </div>
     <a class="more" href="https://note.com/mmyykk" target="_blank" rel="noopener">noteの記事をすべて見る<i class="go" aria-hidden="true"></i></a>
     </div>
