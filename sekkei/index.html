@@ -937,8 +937,8 @@ function v2text(){
 function v2(){
   const {tot,near:nn}=window.__cnt, SC=window.__sc||{}, sim=SC.sim, bs=SC.base;
   const r1=v=>Math.round(v*10)/10, ok=tot===60, nv=SC.near, d=r1(sim-bs), nd=r1(nv-bs);
-  $("#v2score").innerHTML=`<span class="v2s tot${ok?"":" ng"}"><small>合計</small><b>${tot}/60<small>枚</small></b></span>`+
-   `<span class="v2s near" data-drawer="d" title="今の60枚に一番近い実際の入賞リストの平均（重みなし）。押すと一覧"><small>似たリストの平均（${nn}件）</small><b>${isNaN(nv)?"—":nv.toFixed(1)}<small>点</small></b><small class="v2sub">全体の平均${bs.toFixed(1)}点より${isNaN(nd)?"—":(nd>=0?"+":"−")+Math.abs(nd).toFixed(1)}</small></span>`+
+  $("#v2score").innerHTML=`<span class="v2s tot${ok?"":" ng"}"><small>合計</small><b>${Number(tot)}/60<small>枚</small></b></span>`+
+   `<span class="v2s near" data-drawer="d" title="今の60枚に一番近い実際の入賞リストの平均（重みなし）。押すと一覧"><small>似たリストの平均（${Number(nn)}件）</small><b>${isNaN(nv)?"—":nv.toFixed(1)}<small>点</small></b><small class="v2sub">全体の平均${bs.toFixed(1)}点より${isNaN(nd)?"—":(nd>=0?"+":"−")+Math.abs(nd).toFixed(1)}</small></span>`+
    `<button type="button" class="v2i" id="v2main" title="くわしい数字">ⓘ</button>`+
    `<span class="v2mode">${esc($("#mode").textContent)}<br><span class="v2per">${md(D.since)}〜${md(D.until)}の入賞 ${D.rows.length}件</span></span>`;
   const vs=$("#v2sim"); if(vs)vs.textContent=isNaN(sim)?"—":`${sim.toFixed(1)}点（平均${bs.toFixed(1)}点より${d>=0?"+":"−"}${Math.abs(d).toFixed(1)}）`;
