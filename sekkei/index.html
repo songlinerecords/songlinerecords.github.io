@@ -785,14 +785,14 @@ function renderSide(){
   renderMode();
   $("#ev-near-note").textContent=`今の構築に近い入賞リスト ${nr.length}件の平均点（今の構築と ${nr[0].d}〜${nr[nr.length-1].d}枚ちがう。近い順に5件、同じ近さのものは全部）。`;
   const nshow=nearAll?nr:nr.slice(0,NEAR_MAX); $("#nmore").style.display=nr.length>NEAR_MAX?"":"none"; $("#nmore").textContent=nearAll?"上位20件だけにする":`もっと見る（残り${nr.length-NEAR_MAX}件）`;
-  $("#near").innerHTML=nshow.map(x=>`<tr data-ri="${x.i}" class="${base==="list"&&x.i===lri?"cur":""}" title="押すとこのリストの60枚を「自分の60枚」に入れます"><td class="nl"><b>${place(x.r.r)}</b> <span class="mu">${pt(x.r.r)}点</span><br><span class="mu">${x.r.d.slice(5).replace("-","/")}・${x.d}枚ちがい</span></td><td>${x.diffs.length?x.diffs.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).map(([c,v])=>`${c} <span class="${cl(v)}">${v>0?"+":"−"}${Math.abs(v)}</span>`).join("、"):"同じ構成"}</td></tr>`).join("");
+  $("#near").innerHTML=nshow.map(x=>`<tr data-ri="${x.i}" class="${base==="list"&&x.i===lri?"cur":""}" title="押すとこのリストの60枚を「自分の60枚」に入れます"><td class="nl"><b>${place(x.r.r)}</b> <span class="mu">${pt(x.r.r)}点</span><br><span class="mu">${x.r.d.slice(5).replace("-","/")}・${x.d}枚ちがい</span></td><td>${x.diffs.length?x.diffs.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).map(([c,v])=>`${esc(c)} <span class="${cl(v)}">${v>0?"+":"−"}${Math.abs(v)}</span>`).join("、"):"同じ構成"}</td></tr>`).join("");
   const diffOf=(c,k)=>{const cc=s.cards.find(x=>x.c===c); if(!cc||k===cc.base)return null; const o=cc.opts.find(o=>o.k===k); return o?[o.diff,o.u]:null;};
   const gOf=c=>{const cc=s.cards.find(x=>x.c===c); return cc?cc.g:"未分類";};
   const ord=new Map(s.cards.map((c,i)=>[c.c,(c.fixed?0:1000)+i]));   // 「自分の60枚」の並びは元の構成に関係なく、固定パーツ→採用率の高い順にそろえる
   const items=sortSel(Object.entries(sel).filter(([,k])=>k>0),s);
   $("#deck").innerHTML=D.groups.map(g=>{const its=items.filter(([c])=>gOf(c)===g); if(!its.length)return "";
     return `<details open><summary><b>${g}</b> <span class="mu">${its.reduce((a,[,k])=>a+k,0)}枚</span></summary><ul class="list">`+its.map(([c,k])=>{const d=diffOf(c,k), fx=c in s.fixed, cc=s.cards.find(x=>x.c===c);
-      return `<li><span><b class="q">${k}</b><span class="jump" data-j="${encodeURIComponent(c)}" title="「カードを選ぶ」のこのカードの行へ">${c}</span>${cc&&cc.sp?'<span class="tag">特殊</span>':""}${lk.has(c)?'<span class="tag lk2">ロック</span>':""}${fx?(k===s.fixed[c]?'<span class="tag fx">固定</span>':`<span class="tag fx">ふつうは${s.fixed[c]}枚</span>`):""}<span class="x" data-x="${encodeURIComponent(c)}" title="0枚にする">✕</span></span><span class="${d==null?"":cl(...d)}">${d==null?"":sg(d[0])}</span></li>`}).join("")+`</ul></details>`}).join("")||'<p class="mu">まだカードがありません</p>';
+      return `<li><span><b class="q">${k}</b><span class="jump" data-j="${encodeURIComponent(c)}" title="「カードを選ぶ」のこのカードの行へ">${esc(c)}</span>${cc&&cc.sp?'<span class="tag">特殊</span>':""}${lk.has(c)?'<span class="tag lk2">ロック</span>':""}${fx?(k===s.fixed[c]?'<span class="tag fx">固定</span>':`<span class="tag fx">ふつうは${s.fixed[c]}枚</span>`):""}<span class="x" data-x="${encodeURIComponent(c)}" title="0枚にする">✕</span></span><span class="${d==null?"":cl(...d)}">${d==null?"":sg(d[0])}</span></li>`}).join("")+`</ul></details>`}).join("")||'<p class="mu">まだカードがありません</p>';
 }
 function baseSel(){return snap||(snap=calcBase(base));}
 const listNm=()=>{const r=D.rows[lri]; return r?`似たリスト（${place(r.r)}・${r.d}）`:"似たリスト";};
@@ -1068,7 +1068,7 @@ function cands(old){
   return {few:false,k,A:An,B:Bn,types:all&&!old?parts.length:0,list:out.slice(0,3),lockHit};
 }
 window.__swapCands=cands; window.__swapSetAdded=c=>{added=c;};
-function undoBtn(){ if(!undo.length) return ""; const u=undo[undo.length-1]; return `<button type="button" class="sw-undo" data-swapundo="1">元に戻す（${u.y}を${u.n}枚に）</button>`; }
+function undoBtn(){ if(!undo.length) return ""; const u=undo[undo.length-1]; return `<button type="button" class="sw-undo" data-swapundo="1">元に戻す（${esc(u.y)}を${u.n}枚に）</button>`; }
 const REASON={few:"この枚数の入賞リストが少ないため、抜く候補は出せません",type:"型を選ぶと、抜く候補が出ることがあります",lock:"候補のカードはロック中です",none:"一緒に減っているカードが見つかりません"};   // 2026-12-25 候補がないときの理由（欄とお知らせで同じ文）
 const reasonOf=c=>c.few?(c.all?"type":"few"):!c.list.length?(c.lockHit?"lock":"none"):"";
 window.__swapReason=REASON; let fresh=false;   // 手で1枚足した直後だけ理由をお知らせに出す
@@ -1076,14 +1076,14 @@ function draw(){
   const t=tot();
   if(t<=60||!added||!(sel[added]>0)){ box.hidden=!undo.length; box.innerHTML=undo.length?undoBtn():""; setNote(null); return; }
   const c=cands(); box.hidden=false;
-  const head=`<h3>${added}を${c.k}枚にしました。代わりに抜く候補（${t-60}枚多い）</h3>`;
+  const head=`<h3>${esc(added)}を${c.k}枚にしました。代わりに抜く候補（${t-60}枚多い）</h3>`;
   if(c.few||!c.list.length) setNote(null); else setTimeout(()=>setNote(c.list),0);
   const why=reasonOf(c); if(fresh){ fresh=false; if(why) setTimeout(()=>{ const e=document.getElementById("toast"), pre=e&&e.classList.contains("show")&&/ロックしました/.test(e.textContent)?`${added}を${c.k}枚にしてロックしました。`:""; toast(pre+REASON[why]+"。",6000); },0); }
-  if(c.few){ box.innerHTML=head+(c.all?`<p class="sw-n"><b>${REASON.type}。</b>型ごとに分けると比べられるリストが少ないため、今は出しません。</p>`:`<p class="sw-n"><b>${REASON.few}。</b>（${added}${c.k}枚以上のリスト${c.A}件・それより少ないリスト${c.B}件。どちらも${MIN_N}件以上のときに出します）。</p>`)+undoBtn(); return; }
+  if(c.few){ box.innerHTML=head+(c.all?`<p class="sw-n"><b>${REASON.type}。</b>型ごとに分けると比べられるリストが少ないため、今は出しません。</p>`:`<p class="sw-n"><b>${REASON.few}。</b>（${esc(added)}${c.k}枚以上のリスト${c.A}件・それより少ないリスト${c.B}件。どちらも${MIN_N}件以上のときに出します）。</p>`)+undoBtn(); return; }
   const few=Math.min(c.A,c.B)<FEW?"（件数が少なめなので参考程度に）":"";
-  const note=`<p class="sw-n">${added}を${c.k}枚以上入れた入賞リスト${c.A}件と、それより少ないリスト${c.B}件を比べて${c.types?`（型ごとに比べて${c.types}つの型を合わせました）`:""}、一緒に減っていることが多いカードです${few}。抜くと強くなるという意味ではありません。自動では抜きません。</p>`;
+  const note=`<p class="sw-n">${esc(added)}を${c.k}枚以上入れた入賞リスト${c.A}件と、それより少ないリスト${c.B}件を比べて${c.types?`（型ごとに比べて${c.types}つの型を合わせました）`:""}、一緒に減っていることが多いカードです${few}。抜くと強くなるという意味ではありません。自動では抜きません。</p>`;
   if(!c.list.length){ box.innerHTML=head+note+`<p class="sw-n"><b>${c.lockHit?REASON.lock+"。":REASON.none+"。"}</b>${c.lockHit?"ロックを外すと候補に出ます。":""}（ロックしたカード、デッキの主役のポケモン、進化ラインが崩れるカードは候補にしません）。</p>`+undoBtn(); return; }
-  box.innerHTML=head+note+"<ul>"+c.list.map(x=>`<li><span class="sw-t"><b>${x.y} ${x.n}→${x.n-1}枚</b><small>入れたリストは平均${x.a.toFixed(1)}枚、ほかは${x.b.toFixed(1)}枚${x.warn?`<br><span style="color:#b04a00">固定パーツ：主流（${x.n}枚）より少なくなります</span>`:""}</small></span><button type="button" data-swap="${encodeURIComponent(x.y)}">1枚減らす</button></li>`).join("")+"</ul>"+undoBtn();
+  box.innerHTML=head+note+"<ul>"+c.list.map(x=>`<li><span class="sw-t"><b>${esc(x.y)} ${x.n}→${x.n-1}枚</b><small>入れたリストは平均${x.a.toFixed(1)}枚、ほかは${x.b.toFixed(1)}枚${x.warn?`<br><span style="color:#b04a00">固定パーツ：主流（${x.n}枚）より少なくなります</span>`:""}</small></span><button type="button" data-swap="${encodeURIComponent(x.y)}">1枚減らす</button></li>`).join("")+"</ul>"+undoBtn();
 }
 const rs0=renderSide;
 renderSide=function(){ rs0.apply(this,arguments);
