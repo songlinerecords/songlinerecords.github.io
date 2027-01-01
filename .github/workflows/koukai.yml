@@ -1,0 +1,73 @@
+name: 点検してから公開する
+# 点検に通ったものだけを公開する。通らないときは、公開中のページは前の版のまま残る。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koukai-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tenken:
+    name: 公開前の点検
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 置き場の中身を読む
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 点検の道具が正しく働くか確かめる
+        run: python3 -I .github/tenken/tameshi.py
+      - name: 点検する
+        env:
+          MAE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: python3 -I .github/tenken/tenken.py . --mae "$MAE"
+      - name: 公開するファイルを集める
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive --format=tar HEAD | tar -x -C "$RUNNER_TEMP/site" --exclude='.[!.]*' --exclude=AGENTS.md --exclude=CLAUDE.md --exclude=GEMINI.md
+          find "$RUNNER_TEMP/site" -type f | sed "s#^$RUNNER_TEMP/site/##" | sort
+      - name: 公開の準備をする
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 1
+
+  koukai:
+    name: 公開する
+    needs: tenken
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.dasu.outputs.page_url }}
+    steps:
+      - name: 公開のしかたの設定を見る
+        id: settei
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kata=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "kata=$kata" >> "$GITHUB_OUTPUT"
+          if [ "$kata" != "workflow" ]; then
+            echo "::notice title=まだ切りかえ前です::点検には通りました。公開は今までのやり方（ブランチから公開）で行われています。"
+          fi
+      - name: 公開する
+        id: dasu
+        if: steps.settei.outputs.kata == 'workflow'
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
