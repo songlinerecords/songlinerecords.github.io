@@ -118,7 +118,6 @@ html,body{height:100%} body{display:flex;flex-direction:column;height:100vh;heig
 #side .total{margin:0 0 0 auto} #side .total b{font-size:22px}
 .deck ul.list{columns:1} .deck details{margin-bottom:2px} .deck summary{font-size:13px;color:var(--acc)}
 .list li{align-items:center;gap:6px;padding:1px 0;font-size:13px} .list li .q{display:inline-block;min-width:1.6em;text-align:center;background:var(--acc);color:#fff;border-radius:4px;font-size:12px;margin-right:6px}
-.mini{flex:none;font-size:11px;color:var(--mu);padding:0 12px 4px;text-align:center} .mini a{color:var(--acc)}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s;z-index:8}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);box-shadow:-4px 0 16px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s;z-index:9;overflow:auto;padding:0 14px 20px}
 body.dopen .drawer{transform:none} body.dopen .shade{opacity:1;pointer-events:auto}
@@ -133,7 +132,7 @@ body.dopen .drawer{transform:none} body.dopen .shade{opacity:1;pointer-events:au
   .bar .dbtn{display:none}
   .panes{display:block;padding:6px} .pane{height:100%;display:none} body[data-view=B] #pB,body[data-view=C] #side{display:block}
   .mtabs{display:flex;flex:none;border-top:1px solid var(--line);background:#fff} .mtabs button{flex:1;font:inherit;font-size:12px;border:none;background:#fff;padding:10px 0;color:var(--mu)} .mtabs button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
-  .drawer{width:100%;bottom:44px} .shade{bottom:44px} .mb{display:inline-block} .mini{display:none}
+  .drawer{width:100%;bottom:44px} .shade{bottom:44px} .mb{display:inline-block}
 }
 
 .jump{cursor:pointer} .jump:hover{text-decoration:underline;color:var(--acc)}
@@ -462,7 +461,7 @@ input.lk:checked::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=
 
 .pane{padding-top:0!important} .stk{top:0!important;padding-top:12px!important} .pane>.ph{top:0!important;padding-top:12px!important}
 </style><style id="startcss">
-body.nodeck #panes,body.nodeck #mini,body.nodeck #drawer,body.nodeck #mtabs,body.nodeck #swapnote,body.nodeck #v2undo,body.nodeck #shade{display:none!important}
+body.nodeck #panes,body.nodeck #drawer,body.nodeck #mtabs,body.nodeck #swapnote,body.nodeck #v2undo,body.nodeck #shade{display:none!important}
 body.nodeck .bar>*:not(.r1){display:none!important}
 body.nodeck .bar .r1>*:not(#dpk):not(.ttl):not(#v2h){display:none!important}
 #ndp{display:none} body.nodeck #ndp{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 16px;text-align:center;color:var(--ink)}
@@ -549,7 +548,6 @@ body.nodeck .bar .r1>*:not(#dpk):not(.ttl):not(#v2h){display:none!important}
     </div>
   </aside>
 </div>
-<div class="mini" id="mini"></div>
 <div class="shade" id="shade" data-drawer="x"></div>
 <aside class="drawer" id="drawer">
   <div class="dh"><b>似たリスト</b><button class="btn" data-drawer="x">閉じる ✕</button></div>
@@ -845,8 +843,7 @@ function initDeck(){
 const pl=D.period?`（${D.period}）`:""; fillDsel(); $("#psel").value=D.period; $("#ttl").textContent=DN.length>1?"ポケカデッキ設計室":`${D.deck} ポケカデッキ設計室`+(PS.length>1?"":pl); $("#dsel").value=String(DS.indexOf(D)); document.title=(DN.length>1?`${D.deck}｜ポケカデッキ設計室`:`${D.deck} ポケカデッキ設計室`)+pl;
 $("#sub").textContent=`${D.src}の入賞リスト ${D.rows.length}件（${D.since}〜${D.until}）から、カードの枚数ごとの成績を比べて自分の構築を検討します`;
 $("#rule").textContent=D.rules.length?`型は上から順に判定：${D.rules.map(r=>r.replace("型","入り")).join("→")}→どれもなし＝標準型（${D.subMin}件未満の型は「その他」）`:(D.subs.length>1?`型はバトラボの分類（デッキの型）をそのまま使っています（${D.subMin}件未満の型は「その他」）`:"バトラボではこのデッキの型が分かれていないので、全体だけで計算しています")+(D.xnote?"。"+D.xnote:"");
-$("#mini").innerHTML=`データ出典：${D.url?`<a href="https://${esc(D.url.replace(/^https?:\/\//,""))}" target="_blank" rel="noopener">${esc(D.src)}</a>`:esc(D.src)}　${esc(D.since)}〜${esc(D.until)}　${D.rows.length}件　作成日 ${esc(D.created)}`;
-$("#foot").innerHTML=`データ出典：${D.url?`<a href="https://${esc(D.url.replace(/^https?:\/\//,""))}" target="_blank" rel="noopener">${esc(D.src)}</a>`:esc(D.src)}　／　対象期間 ${esc(D.since)}〜${esc(D.until)}　／　${D.rows.length}件　／　作成日 ${esc(D.created)}　／　v1.0.0
+$("#foot").innerHTML=`データ出典：${D.url?`<a href="https://${esc(D.url.replace(/^https?:\/\//,""))}" target="_blank" rel="noopener">${esc(D.src)}</a>`:esc(D.src)}　／　対象期間 ${esc(D.since)}〜${esc(D.until)}　／　${D.rows.length}件　／　作成日 ${esc(D.created)}　／　v1.0.1
 <details><summary>出典とデータについて</summary>${esc(D.foot.replace(/ 対象期間.*$/,""))} 点数は入賞1件あたりの平均（優勝100・準優勝75・ベスト4は50・ベスト8は25・ベスト16は15）。単純な平均の比較なので、腕前・大会規模・カード同士の組み合わせの影響は分けていません。店舗名・選手名は載せていません。</details><p class="sib" style="margin:8px 0 0">関連ページ：<a href="https://songlinerecords.github.io/tsushinbo/ja/" target="_blank" rel="noopener">ポケカデッキ通信簿</a>（デッキごとの週ごとの成績表）</p>`;
 }
 $("#psel").addEventListener("change",e=>{const nm=S().name, i=DS.findIndex(x=>x.deck===D.deck&&x.period===e.target.value); if(i<0)return; D=DS[i]; si=Math.max(0,D.subs.findIndex(s=>s.name===nm)); lk.clear(); lri=-1; nearAll=false; openD.clear(); setSel("rec"); initDeck(); all(); 0;});
